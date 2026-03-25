@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TA AI Tech - Hệ Sinh Thái AI Cho Ngành Xăm Nghệ Thuật & PMU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cyan: #00f0ff;
+            --primary-purple: #7000ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Animated Background */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Glowing Effects */
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
+        }
+        
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(112, 0, 255, 0.3), 0 0 40px rgba(112, 0, 255, 0.1);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.1);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Effects */
+        .btn-primary {
+            background: linear-gradient(135deg, #00f0ff 0%, #0099cc 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: #00f0ff;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Platform Icons Pulse */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        
+        .platform-icon {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        /* Scan Line Effect */
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00f0ff, transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Grid -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 border-b border-white/10 bg-black/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-wider">TA AI<span class="text-cyan-400">TECH</span></span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm">Tính năng</a>
+                    <a href="#platforms" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm">Nền tảng</a>
+                    <a href="#security" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm">Bảo mật</a>
+                    <a href="#services" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm">Dịch vụ</a>
+                </div>
+                <button class="btn-primary px-6 py-2 rounded-full text-black font-semibold text-sm">
+                    Liên hệ ngay
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 via-transparent to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm">
+                        <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                        AI Solutions Ecosystem 2.0
+                    </div>
+                    
+                    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                        Hệ Sinh Thái <br>
+                        <span class="gradient-text">AI Tự Chủ</span><br>
+                        <span class="text-3xl md:text-4xl lg:text-5xl text-gray-400">Cho Ngành Xăm & PMU</span>
+                    </h1>
+                    
+                    <p class="text-gray-400 text-lg max-w-xl leading-relaxed">
+                        Giải pháp <span class="text-white font-semibold">Private AI</span> được phát triển bởi Kỹ sư Nguyễn Tuấn Anh, 
+                        nghệ thuật xăm không thể thay thế nhưng cách bạn kinh doanh thì có.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="btn-primary px-8 py-4 rounded-full font-semibold text-black flex items-center gap-2">
+                            Khám phá ngay
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                                            </div>
+
+                    <div class="flex items-center gap-6 pt-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white">24/7</div>
+                            <div class="text-xs text-gray-500">Hoạt động</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold gradient-text">88%</div>
+                            <div class="text-xs text-gray-500">Tiết kiệm</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white">E2E</div>
+                            <div class="text-xs text-gray-500">Bảo mật</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <!-- Abstract Tech Visualization -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+                    <div class="relative floating">
+                        <div class="w-80 h-80 md:w-96 md:h-96 rounded-2xl bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 glow-cyan relative overflow-hidden">
+                            <div class="scan-line"></div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+                                        <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-semibold">AI Consultant</div>
+                                        <div class="text-xs text-cyan-400">Đang phân tích...</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="h-2 bg-white/10 rounded-full w-full"></div>
+                                    <div class="h-2 bg-white/10 rounded-full w-3/4"></div>
+                                    <div class="h-2 bg-cyan-400/30 rounded-full w-1/2"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mt-4">
+                                    <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                                        <div class="text-xs text-gray-400">Tỷ lệ khuôn mặt</div>
+                                        <div class="text-lg font-bold text-cyan-400">1:1.618</div>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                                        <div class="text-xs text-gray-400">Tông da</div>
+                                        <div class="text-lg font-bold text-purple-400">Warm</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-8 -right-8 w-20 h-20 bg-purple-600/20 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-4 -left-4 bg-black border border-cyan-500/30 rounded-lg p-3 shadow-xl">
+                            <div class="flex items-center gap-2 text-xs text-cyan-400">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span>On-Premise Security</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Tổng Quan Hệ Sinh Thái</h2>
+                <p class="text-gray-400 text-lg">
+                    Giải pháp được thiết kế chuyên biệt cho các Master trong ngành xăm hình nghệ thuật và phun xăm thẩm mỹ, 
+                    kết hợp giữa công nghệ AI tiên tiến và hiểu biết sâu sắc về ngành.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-400/20 to-cyan-600/20 flex items-center justify-center mb-6 border border-cyan-400/30">
+                        <i data-lucide="cpu" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">AI Tự Chủ</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Hệ thống hoạt động độc lập 24/7/365 không cần giám sát, xử lý thông minh mọi tình huống tương tác với khách hàng.
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-400/20 to-purple-600/20 flex items-center justify-center mb-6 border border-purple-400/30">
+                        <i data-lucide="fingerprint" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Bảo Mật Tuyệt Đối</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Kiến trúc Private AI với mã hóa End-to-End, dữ liệu lưu trữ tại Việt Nam, tuân thủ Luật An ninh mạng.
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-400/20 to-pink-600/20 flex items-center justify-center mb-6 border border-pink-400/30">
+                        <i data-lucide="zap" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Tối Ưu Chi Phí</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Thay thế 5-8 nhân sự, giảm 88% chi phí vận hành từ 74-113 triệu xuống còn 7-13 triệu đồng/tháng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <section id="features" class="py-24 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">3 Tính Năng <span class="gradient-text">Cốt Lõi</span></h2>
+                <p class="text-gray-400">Tự động hóa toàn diện vòng đời khách hàng</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Feature 1 -->
+                <div class="glass-card rounded-3xl p-8 md:p-12 reveal border-l-4 border-l-cyan-400">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-400 text-xs font-semibold mb-4">
+                                TÍNH NĂNG 01
+                            </div>
+                            <h3 class="font-display text-2xl md:text-3xl font-bold mb-4">AI Consultant 24/7</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                AI tiếp nhận tin nhắn liên tục, phân tích ảnh khuôn mặt để đề xuất dáng mày/môi phù hợp 
+                                dựa trên tỷ lệ vàng và tông da, tự động báo giá và chốt sale không cần can thiệp.
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-cyan-400"></i>
+                                    Phân tích tỷ lệ khuôn mặt real-time
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-cyan-400"></i>
+                                    Đề xuất thiết kế dựa trên dữ liệu khoa học
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-cyan-400"></i>
+                                    Chốt sale & đặt lịch tự động
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="order-1 md:order-2 relative">
+                            <div class="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-2xl p-6 border border-cyan-400/20">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="user" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="bg-white/5 rounded-2xl rounded-tl-none p-4 max-w-xs">
+                                        <p class="text-sm text-gray-300">Chị muốn tư vấn dáng mày phù hợp với khuôn mặt này ạ</p>
+                                        <div class="mt-2 w-32 h-32 bg-gray-800 rounded-lg"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 mt-4 justify-end">
+                                    <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl rounded-tr-none p-4 max-w-xs">
+                                        <p class="text-sm text-cyan-100">
+                                            Dựa trên phân tích, khuôn mặt chị có tỷ lệ 1:1.618 phù hợp với dáng mày cong cánh cung. 
+                                            Tông da warm nên nên chọn màu nâu tây...
+                                        </p>
+                                        <div class="mt-2 flex gap-2">
+                                            <span class="px-2 py-1 bg-cyan-400/20 rounded text-xs text-cyan-400">Báo giá: 3.5tr</span>
+                                        </div>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="bot" class="w-5 h-5 text-black"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card rounded-3xl p-8 md:p-12 reveal border-l-4 border-l-purple-400">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="relative">
+                            <div class="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-2xl p-6 border border-purple-400/20">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                                <span class="text-purple-400 font-bold">D1</span>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-semibold">Ngày 1: Hậu phẫu</div>
+                                                <div class="text-xs text-gray-500">Gửi lúc 09:00</div>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 opacity-60">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                                <span class="text-purple-400 font-bold">D3</span>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-semibold">Ngày 3: Kiểm tra bong</div>
+                                                <div class="text-xs text-gray-500">Đã lên lịch</div>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="clock" class="w-5 h-5 text-gray-400"></i>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 opacity-40">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                                <span class="text-purple-400 font-bold">D7</span>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-semibold">Ngày 7: Đánh giá</div>
+                                                <div class="text-xs text-gray-500">Chờ</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 text-xs font-semibold mb-4">
+                                TÍNH NĂNG 02
+                            </div>
+                            <h3 class="font-display text-2xl md:text-3xl font-bold mb-4">Chăm Sóc Hậu Mãi Tự Động</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Hệ thống tự động theo dõi lộ trình phục hồi: hỏi thăm ngày 1, kiểm tra bong tróc ngày 3, 
+                                đánh giá kết quả ngày 7 và nhắc lịch dặm ngày 30.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
+                                    <div class="text-2xl font-bold text-purple-400">4</div>
+                                    <div class="text-xs text-gray-500">Mốc chăm sóc</div>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
+                                    <div class="text-2xl font-bold text-purple-400">100%</div>
+                                    <div class="text-xs text-gray-500">Tự động</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card rounded-3xl p-8 md:p-12 reveal border-l-4 border-l-pink-400">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-400/10 text-pink-400 text-xs font-semibold mb-4">
+                                TÍNH NĂNG 03
+                            </div>
+                            <h3 class="font-display text-2xl md:text-3xl font-bold mb-4">Dashboard Quản Trị</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Trang quản trị tập trung giúp bạn theo dõi vận hành hệ thống, báo cáo hiệu suất,
+                                khách mới, tỉ lệ chốt, khách quay lại và các đầu việc cần nhắc lịch. Đồng thời hỗ trợ
+                                thu thập, phân loại thông tin khách hàng để tư vấn và chăm sóc đúng nhóm, đúng thời điểm.
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-pink-400"></i>
+                                    Báo cáo doanh thu, khách mới và tỉ lệ chốt theo thời gian thực
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="calendar" class="w-5 h-5 text-pink-400"></i>
+                                    Theo dõi khách quay lại, khách cần dặn dò hoặc nhắc lịch
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="database" class="w-5 h-5 text-pink-400"></i>
+                                    Thu thập và phân loại thông tin khách hàng theo từng nhóm tiềm năng
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="order-1 md:order-2 relative">
+                            <div class="bg-gradient-to-br from-gray-900 to-black rounded-2xl p-6 border border-pink-400/20 shadow-2xl">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="text-sm font-semibold">Dashboard Overview</div>
+                                    <div class="flex gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                                        <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                                        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                                    </div>
+                                </div>
+                                <div class="overflow-hidden rounded-xl border border-white/10 bg-white/5">
+                                    <img
+                                        src="image.png"
+                                        alt="Dashboard bao cao TA AI Tech"
+                                        class="w-full h-auto object-cover"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card rounded-3xl p-8 md:p-12 reveal border-l-4 border-l-emerald-400">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="relative">
+                            <div class="bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 rounded-2xl p-6 border border-emerald-400/20 shadow-2xl">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="text-sm font-semibold">AI Operations</div>
+                                    <div class="px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 text-xs font-semibold">
+                                        Live Assistant
+                                    </div>
+                                </div>
+                                <div class="overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                                    <img
+                                        src="vận hành AI tự động.png"
+                                        alt="AI van hanh tu dong va goi y phan hoi khach hang"
+                                        class="w-full h-auto object-cover"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 text-xs font-semibold mb-4">
+                                TÍNH NĂNG 04
+                            </div>
+                            <h3 class="font-display text-2xl md:text-3xl font-bold mb-4">Quản Trị Hệ Thống Bằng AI</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Không chỉ hiển thị báo cáo, AI còn có thể trở thành người vận hành cùng bạn ngay trên trang quản trị.
+                                Bạn chỉ cần hỏi như đang giao việc cho một trợ lý: “Hôm nay có khách nào đang nghiêng về mua hàng?”
+                                hoặc “Case nào đang chờ chốt và cần trả lời ngay?”, AI sẽ đọc hội thoại, tóm tắt bối cảnh, nhận diện ý định mua
+                                và thao tác trực tiếp trên hệ thống để đưa bạn tới đúng khách hàng, đúng việc cần xử lý.
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="message-square" class="w-5 h-5 text-emerald-400"></i>
+                                    Trả lời được khách nào đang quan tâm, khách nào sắp mua và khách nào đang chờ thanh toán
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="command" class="w-5 h-5 text-emerald-400"></i>
+                                    Nhận lệnh bằng ngôn ngữ tự nhiên để lọc hội thoại, mở case, phân loại khách và cập nhật trạng thái trực tiếp
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-400"></i>
+                                    Có cơ chế tự sửa sai và học dần từ dữ liệu, lịch sử xử lý, cách tư vấn và quy trình riêng của doanh nghiệp
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-gray-300">
+                                    <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-400"></i>
+                                    Khi AI chưa chắc câu trả lời, hệ thống sẽ báo về ngay kèm gợi ý phản hồi để bạn duyệt trước khi gửi
+                                </li>
+                            </ul>
+                            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+                                <div class="text-sm font-semibold text-white mb-2">Hiểu doanh nghiệp sâu hơn theo thời gian</div>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Càng dùng lâu, AI càng hiểu sản phẩm bạn đang bán, cách bạn chốt sale, nhóm khách nào dễ ra quyết định,
+                                    nhóm khách nào cần theo dõi thêm và cách trả lời nào phù hợp nhất với phong cách vận hành của doanh nghiệp.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-platform Section -->
+    <section id="platforms" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Trung Tâm Điều Khiển <span class="gradient-text">Đa Nền Tảng</span></h2>
+                <p class="text-gray-400">Một Command Center duy nhất quản lý tất cả kênh tương tác</p>
+            </div>
+
+            <div class="relative">
+                <!-- Central Hub -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center glow-cyan z-10 mb-8">
+                        <i data-lucide="command" class="w-12 h-12 text-white"></i>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl">
+                        <div class="glass-card rounded-2xl p-6 text-center platform-icon" style="animation-delay: 0s;">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center border border-blue-200">
+                                <span class="text-sm font-black tracking-tight text-blue-600">Zalo</span>
+                            </div>
+                            <div class="font-semibold text-sm">Zalo OA</div>
+                            <div class="text-xs text-gray-500 mt-1">Mini App</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 text-center platform-icon" style="animation-delay: 0.5s;">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 fill-white">
+                                    <path d="M6.7 11.1 11 6.8c.4-.4 1-.4 1.4 0l1.9 1.9c.2.2.5.2.7 0l3.1-3.1c.4-.4 1-.1 1 .5v6.1c0 .5-.4.9-.9.9h-6.1c-.6 0-.9-.7-.5-1l1.8-1.8c.2-.2.2-.5 0-.7l-1.2-1.2c-.2-.2-.5-.2-.7 0l-4.3 4.3c-.4.4-1 .4-1.4 0l-1.9-1.9c-.2-.2-.5-.2-.7 0L1 14.9c-.4.4-1 .1-1-.5V8.3c0-.5.4-.9.9-.9H7c.6 0 .9.7.5 1l-1.8 1.8c-.2.2-.2.5 0 .7l1.2 1.2c.2.2.5.2.7 0Z"/>
+                                </svg>
+                            </div>
+                            <div class="font-semibold text-sm">Messenger</div>
+                            <div class="text-xs text-gray-500 mt-1">Messenger</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 text-center platform-icon" style="animation-delay: 1s;">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 fill-none stroke-white stroke-[2]">
+                                    <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle cx="17.4" cy="6.6" r="1"></circle>
+                                </svg>
+                            </div>
+                            <div class="font-semibold text-sm">Instagram</div>
+                            <div class="text-xs text-gray-500 mt-1">DM</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 text-center platform-icon" style="animation-delay: 1.5s;">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-green-600 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 fill-none stroke-white stroke-[1.8]">
+                                    <path d="M20 11.5a8 8 0 0 1-11.8 7l-4.2 1.3 1.4-4A8 8 0 1 1 20 11.5Z"></path>
+                                    <path d="M9.2 9.3c.2-.4.4-.4.7-.4h.6c.2 0 .5 0 .7.5l.5 1.3c.1.3.1.5-.1.8l-.4.6c-.1.2-.1.4 0 .5.4.7 1.1 1.4 1.8 1.8.2.1.3.1.5 0l.6-.4c.3-.2.5-.2.8-.1l1.3.5c.5.2.5.5.5.7v.6c0 .3 0 .5-.4.7-.5.3-1.7.5-3.2-.1-1.3-.5-2.6-1.6-3.5-2.6-.9-.9-1.9-2.2-2.4-3.5-.6-1.5-.4-2.7-.1-3.2Z"></path>
+                                </svg>
+                            </div>
+                            <div class="font-semibold text-sm">WhatsApp</div>
+                            <div class="text-xs text-gray-500 mt-1">Business</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-6">
+                        <div class="glass-card rounded-2xl px-6 py-3 text-center platform-icon" style="animation-delay: 2s;">
+                            <div class="flex items-center gap-2">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4 fill-[#27A7E7]">
+                                    <path d="M21.9 4.6c.3-1.1-.8-2.1-1.8-1.7L3.4 9.3c-1.1.4-1 2 .1 2.3l4.2 1.3 1.6 5c.3 1.1 1.7 1.2 2.3.2l2.4-4 4.3 3.2c.8.6 1.9.1 2.1-.9l1.5-11.8ZM9.1 12.2l8.6-5.4-6.7 6.7-.3 2.8-1.6-4.1Z"></path>
+                                </svg>
+                                <span class="text-sm">Telegram</span>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl px-6 py-3 text-center platform-icon" style="animation-delay: 2.5s;">
+                            <div class="flex items-center gap-2">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4 fill-none stroke-cyan-400 stroke-[1.8]">
+                                    <rect x="3" y="4" width="18" height="14" rx="3"></rect>
+                                    <path d="M7 9h10"></path>
+                                    <path d="M7 13h6"></path>
+                                    <path d="M15.5 18.5 19 21"></path>
+                                </svg>
+                                <span class="text-sm">Live Chat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connection Lines SVG -->
+                <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 opacity-20" style="max-width: 800px;">
+                    <line x1="50%" y1="20%" x2="25%" y2="50%" stroke="#00f0ff" stroke-width="1" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" values="0;10" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="50%" y1="20%" x2="75%" y2="50%" stroke="#00f0ff" stroke-width="1" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" values="0;10" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="50%" y1="20%" x2="50%" y2="80%" stroke="#7000ff" stroke-width="1" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" values="0;10" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security & Cost Section -->
+    <section id="security" class="py-24 bg-gradient-to-b from-purple-900/20 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Security -->
+                <div class="glass-card rounded-3xl p-8 md:p-12 border border-cyan-400/20 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center">
+                            <i data-lucide="shield" class="w-6 h-6 text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold">Private AI & Bảo Mật</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-300">AI Thương Mại (ChatGPT)</div>
+                                <div class="text-sm text-gray-500">Dữ liệu khách hàng và bí mật kinh doanh có nguy cơ lộ lên máy chủ nước ngoài</div>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full h-px bg-white/10"></div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-cyan-400">TA AI Tech Private AI</div>
+                                <ul class="text-sm text-gray-400 mt-2 space-y-1">
+                                    <li>• Mã hóa End-to-End</li>
+                                    <li>• Máy chủ On-Premise tại Việt Nam</li>
+                                    <li>• Tuân thủ Luật An ninh mạng</li>
+                                    <li>• Toàn quyền sở hữu dữ liệu</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost Savings -->
+                <div class="space-y-8 reveal">
+                    <div>
+                        <h3 class="font-display text-2xl md:text-3xl font-bold mb-4">Tối Ưu Chi Phí Vận Hành</h3>
+                        <p class="text-gray-400">
+                            Một hệ sinh thái AI thay thế hiệu quả công việc của 5-8 nhân sự, 
+                            giảm thiểu 88% chi phí hàng tháng.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-xl p-6 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-6 h-6 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Vận hành truyền thống</div>
+                                    <div class="text-lg font-semibold">5-8 nhân sự</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-red-400">74-113tr</div>
+                                <div class="text-xs text-gray-500">/tháng</div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <i data-lucide="arrow-down" class="w-6 h-6 text-cyan-400"></i>
+                        </div>
+
+                        <div class="glass-card rounded-xl p-6 flex items-center justify-between border-cyan-400/30 bg-cyan-400/5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-cyan-400/20 flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-6 h-6 text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Với TA AI Tech</div>
+                                    <div class="text-lg font-semibold text-white">1 Hệ sinh thái AI</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-cyan-400">7-13tr</div>
+                                <div class="text-xs text-gray-500">/tháng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-cyan-400/10 to-purple-400/10 rounded-2xl p-6 border border-white/10">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Tỷ lệ tiết kiệm</span>
+                            <span class="text-3xl font-bold gradient-text">88%</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2 mt-3">
+                            <div class="bg-gradient-to-r from-cyan-400 to-purple-400 h-2 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section id="services" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-16 border border-white/10 bg-gradient-to-br from-white/5 to-transparent reveal">
+                <div class="text-center max-w-3xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-400/30 text-purple-400 text-sm mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Dịch vụ bổ sung
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Chuyển Đổi Số Toàn Diện</h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Ngoài hệ sinh thái AI, chúng tôi cung cấp dịch vụ tích hợp AI vào hệ thống hiện có 
+                        hoặc phát triển website mới hoàn toàn theo yêu cầu riêng của từng cơ sở.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 text-left mt-12">
+                        <div class="bg-black/30 rounded-2xl p-6 border border-white/5 hover:border-cyan-400/30 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center mb-4">
+                                <i data-lucide="plug" class="w-6 h-6 text-cyan-400"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Tích Hợp AI</h3>
+                            <p class="text-sm text-gray-400">Chuyển đổi hệ thống vận hành sẵn có thành hệ thống thông minh với khả năng tự động hóa bằng AI</p>
+                        </div>
+                        
+                        <div class="bg-black/30 rounded-2xl p-6 border border-white/5 hover:border-purple-400/30 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-purple-400/10 flex items-center justify-center mb-4">
+                                <i data-lucide="code-2" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Phát Triển Mới</h3>
+                            <p class="text-sm text-gray-400">Xây dựng website và ứng dụng mobile tùy chỉnh từ đầu với kiến trúc AI-native</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-cyan-600/20 to-purple-600/20"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Sẵn sàng nâng tầm<br><span class="gradient-text">doanh nghiệp của bạn?</span></h2>
+            <p class="text-gray-300 text-lg mb-8">Trải nghiệm sức mạnh của AI tự chủ trong ngành xăm và PMU</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary px-8 py-4 rounded-full font-semibold text-black text-lg">
+                    Đăng ký tư vấn miễn phí
+                </button>
+                <button class="btn-secondary px-8 py-4 rounded-full font-semibold text-cyan-400 text-lg">
+                    Xem bản demo
+                </button>
+            </div>
+            <div class="mt-8 text-sm text-gray-500">
+                Developed by <span class="text-cyan-400">TA AI Tech</span> & <span class="text-purple-400">Nguyễn Tuấn Anh</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black/50 backdrop-blur-md py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="brain-circuit" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl">TA AI<span class="text-cyan-400">TECH</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm max-w-sm">
+                        Hệ sinh thái giải pháp AI chuyên biệt cho ngành xăm nghệ thuật và phun xăm thẩm mỹ tại Việt Nam.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>0982.625.669 · 📧 ntanh211292@gmail.com</li>
+                        <li>Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Pháp lý</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Chính sách bảo mật</li>
+                        <li>Điều khoản sử dụng</li>
+                        <li>Tuân thủ Luật An ninh mạng</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-8 text-center text-sm text-gray-600">
+                © 2025 TA AI Tech. All rights reserved. Private AI Solutions.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Counter Animation for stats
+        const animateValue = (obj, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // Trigger counter when in view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    // Add counting animation logic here if needed
+                }
+            });
+        });
+
+        // Add floating animation to elements randomly
+        document.querySelectorAll('.glass-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
